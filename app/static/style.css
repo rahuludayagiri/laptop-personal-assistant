@@ -1,0 +1,78 @@
+:root{--bg:#0f1424;--surface:#171d33;--surface2:#1d2540;--line:#2a3452;--text:#e9edf9;--muted:#8f99b8;
+--teal:#4fd1c5;--violet:#8c7bff;--amber:#f5b54a;--red:#ff6b7a;--r:14px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(1100px 600px at 15% -10%,#1e2850 0,transparent 60%),radial-gradient(900px 500px at 100% 110%,#23194a 0,transparent 55%),var(--bg);
+color:var(--text);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+.app{height:100%;display:flex;flex-direction:column;max-width:1320px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{margin:0;font:700 22px "Bricolage Grotesque",sans-serif;letter-spacing:.2px}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.logo{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 200deg,var(--teal),var(--violet),var(--teal));box-shadow:0 0 22px #4fd1c555;position:relative}
+.logo:after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);color:var(--text);
+border-radius:999px;padding:6px 12px;font:500 12.5px "DM Sans";cursor:default}
+.chip b{font-weight:500}.chip i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.chip.ok i{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.tog{cursor:pointer}.tog input{accent-color:var(--teal)}
+select.chip{appearance:none;cursor:pointer;padding-right:14px}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 330px;gap:18px;padding-bottom:18px}
+.chat,.side{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:20px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.feed{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.empty{margin:auto;text-align:center;max-width:520px}
+.empty h2{font:700 28px "Bricolage Grotesque";margin:18px 0 6px}.empty p{color:var(--muted);margin:0 0 18px}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.suggest button{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.suggest button:hover{border-color:var(--teal)}
+.orb{position:relative;width:120px;height:120px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9ff3ea,var(--teal) 35%,var(--violet) 100%);box-shadow:0 0 60px #4fd1c544}
+.orb span{position:absolute;inset:0;border-radius:50%;border:1px solid #4fd1c566;opacity:0}
+.orb.live span{animation:ring 2.4s ease-out infinite}.orb.live span:nth-child(2){animation-delay:.8s}.orb.live span:nth-child(3){animation-delay:1.6s}
+.orb.live{animation:breathe 1.6s ease-in-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.07)}}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#5b4fd6,#7a6bff);border-bottom-right-radius:5px}
+.job{align-self:flex-start;width:min(680px,92%);background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;border-bottom-left-radius:5px}
+.jhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px;margin-bottom:8px}
+.state{padding:2px 9px;border-radius:99px;border:1px solid var(--line);font-size:12px}
+.state.done{color:var(--teal);border-color:#4fd1c566}.state.error{color:var(--red);border-color:#ff6b7a66}
+.state.awaiting_confirmation{color:var(--amber);border-color:#f5b54a66}.state.running,.state.planning{color:var(--violet)}
+.step{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:4px;border:2px solid var(--muted)}
+.step.done .dot{background:var(--teal);border-color:var(--teal)}.step.error .dot{background:var(--red);border-color:var(--red)}
+.step.running .dot{border-color:var(--violet);border-top-color:transparent;animation:spin .8s linear infinite}
+.step.needs_confirmation .dot{border-color:var(--amber);background:var(--amber)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tname{font-weight:600;font-size:13.5px}.targs{color:var(--muted);font-size:12.5px;word-break:break-word}
+.out{margin:6px 0 0;padding:9px 11px;background:#0f1424;border:1px solid var(--line);border-radius:10px;font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:240px;overflow:auto}
+.gate{margin-top:10px;padding:10px 12px;border:1px solid #f5b54a66;background:#f5b54a14;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gate b{color:var(--amber)}button.btn{border:0;border-radius:10px;padding:7px 14px;font:600 13px "DM Sans";cursor:pointer}
+.btn.yes{background:var(--amber);color:#2a1d00}.btn.no{background:transparent;color:var(--text);border:1px solid var(--line)}
+.composer{padding:14px 18px 18px;border-top:1px solid var(--line)}
+.interim{color:var(--teal);font-size:13.5px;margin:0 0 8px 54px;min-height:20px}
+.bar{display:flex;gap:10px;align-items:center}
+.bar input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 16px;font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.mic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.on{background:var(--red);border-color:var(--red);animation:breathe 1.2s infinite}
+.send{background:linear-gradient(135deg,var(--teal),#3aa6c9);color:#06222a;border:0;border-radius:14px;padding:13px 22px;font:700 14px "DM Sans";cursor:pointer}
+.send:disabled{opacity:.5}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:14px 0;font:600 13.5px "DM Sans";cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--text);border-bottom-color:var(--teal)}
+.pane{display:none;flex:1;overflow-y:auto;padding:14px}.pane.on{display:block}
+.add{display:flex;gap:8px;margin-bottom:10px}.add input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;font:inherit}
+.add button{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:0 14px;cursor:pointer;font:600 13px "DM Sans"}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;gap:9px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13.5px}
+.list li.done span{text-decoration:line-through;color:var(--muted)}.list li span{flex:1}.list small{display:block;color:var(--muted);font-size:11.5px}
+.list li input{accent-color:var(--teal);margin-top:4px}.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+.none{color:var(--muted);font-size:13px;text-align:center;padding:18px 0}
+.foot{border-top:1px solid var(--line);padding:10px 14px;color:var(--muted);font-size:11.5px;word-break:break-all}
+.toasts{position:fixed;right:20px;top:20px;display:flex;flex-direction:column;gap:10px;z-index:9}
+.toast{background:var(--surface2);border:1px solid var(--teal);border-radius:14px;padding:12px 16px;box-shadow:0 10px 40px #0008;min-width:240px}
+.toast b{display:block;color:var(--teal)}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.side{max-height:300px}.app{padding:0 12px}.msg{max-width:92%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}

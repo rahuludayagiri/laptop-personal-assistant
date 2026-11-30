@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova - Laptop Personal Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo"></span><div><h1>Nova</h1><p>Laptop Personal Assistant</p></div></div>
+    <div class="chips">
+      <span class="chip" id="llmChip"><i></i><b>Local model</b></span>
+      <label class="chip tog"><input type="checkbox" id="speakToggle" checked><b>Speak replies</b></label>
+      <label class="chip tog"><input type="checkbox" id="handsFree"><b>Hands-free ("Nova, ...")</b></label>
+      <select id="lang" class="chip" title="Voice language">
+        <option value="en-IN">English (India)</option><option value="en-US">English (US)</option>
+        <option value="en-GB">English (UK)</option><option value="te-IN">Telugu</option><option value="hi-IN">Hindi</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="chat">
+      <div id="feed" class="feed">
+        <div id="empty" class="empty">
+          <div class="orb big" id="orbBig"><span></span><span></span><span></span></div>
+          <h2>What should I do for you?</h2>
+          <p>Type a command or press the microphone and speak. I can chain steps across your files, apps and AI websites.</p>
+          <div class="suggest" id="suggest"></div>
+        </div>
+      </div>
+      <div class="composer">
+        <div id="interim" class="interim" hidden></div>
+        <div class="bar">
+          <button id="mic" class="mic" title="Speak a command" aria-label="Start voice input">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <input id="input" type="text" placeholder="Try: open notepad, then remind me to stretch in 20 minutes" autocomplete="off">
+          <button id="send" class="send">Run</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs" role="tablist">
+        <button class="on" data-tab="tasks">Tasks</button><button data-tab="reminders">Reminders</button><button data-tab="history">History</button>
+      </nav>
+      <div id="tab-tasks" class="pane on">
+        <div class="add"><input id="taskIn" placeholder="Add a task"><button id="taskAdd">Add</button></div>
+        <ul id="taskList" class="list"></ul>
+      </div>
+      <div id="tab-reminders" class="pane"><ul id="remList" class="list"></ul></div>
+      <div id="tab-history" class="pane"><ul id="histList" class="list"></ul></div>
+      <div class="foot" id="foot"></div>
+    </aside>
+  </main>
+</div>
+<div id="toasts" class="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
